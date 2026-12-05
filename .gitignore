@@ -1,0 +1,10 @@
+build/
+
+.vscode/
+.cache/
+compile_commands.json
+
+.DS_store
+Thumbs.db
+
+.clangd
