@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.14)
-project(juego LANGUAGES C CXX)
+project(totopo_strike LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -29,3 +29,10 @@ target_link_libraries(${PROJECT_NAME} PRIVATE raylib)
 if (MINGW)
     target_link_options(${PROJECT_NAME} PRIVATE -static)
 endif()
+
+# Copia assets/ (sprites, fuentes, audio, fondo del menu) junto al ejecutable
+# en CADA compilacion, aunque el codigo no haya cambiado.
+add_custom_target(copiar_assets ALL
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+            ${CMAKE_SOURCE_DIR}/assets ${CMAKE_BINARY_DIR}/assets)
+add_dependencies(${PROJECT_NAME} copiar_assets)

@@ -1,0 +1,13 @@
+ARCHIVOS PERSONALIZABLES (vuelve a compilar despues de cambiarlos):
+
+  assets/logo.png         Logo de la portada. PNG con fondo transparente.
+                          Se ajusta solo (maximo ~760x220 en pantalla) sin deformarse.
+                          Si no existe, se muestra "TOTOPO STRIKE!" en texto.
+
+  assets/fonts/titulo.ttf Fuente de titulos (tambien .otf)
+  assets/fonts/texto.ttf  Fuente de botones, marcador y textos chicos (tambien .otf)
+
+  assets/menu/fondo.png   Foto de fondo del menu (o un video en assets/menu/video/)
+  assets/audio/           Musica y efectos (ver LEEME.txt de esa carpeta)
+
+  totopo_rojo.png, totopo_azul.png, balon.png, cancha.png  Sprites del juego

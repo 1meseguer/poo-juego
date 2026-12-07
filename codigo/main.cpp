@@ -2,8 +2,8 @@
 #include "estados/e_menu.h"
 
 int main() {
-    Juego juego(1280, 720, "Juego");
+    Juego juego("TOTOPO STRIKE!");
     juego.CambiarEstado<EstadoMenu>();
-    juego.Ejecucion();
+    juego.Ejecutar();
     return 0;
 }

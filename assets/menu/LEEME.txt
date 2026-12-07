@@ -1,0 +1,17 @@
+FONDO DEL MENU (se usa el primero que exista):
+
+1) VIDEO: pon cuadros numerados en assets/menu/video/
+   Convierte tu video con ffmpeg (desde esta carpeta assets/menu):
+
+     ffmpeg -i mi_video.mp4 -vf "fps=24,scale=960:-1" -q:v 4 video/frame_%04d.jpg
+
+   - Se reproduce en bucle a 24 cuadros por segundo.
+   - Recomendado: 960 px de ancho o menos y menos de 20 segundos.
+   - Sin audio (raylib no reproduce video; se usan las imagenes).
+
+2) FOTO: pon assets/menu/fondo.png (o fondo.jpg).
+
+3) Si no hay nada, se usa el fondo de papel picado.
+
+La imagen se ajusta a toda la pantalla sin deformarse y se oscurece un poco
+para que el titulo y los botones se lean.
