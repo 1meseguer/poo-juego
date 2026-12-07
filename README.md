@@ -1,6 +1,6 @@
 # TOTOPO STRIKE!
 
-Futbol 2D inspirado en Bobble League: cada equipo tiene 3 totopos. En cada ronda
+Futbol 2D como una mezcla entre futbol y billar: cada equipo tiene 3 totopos. En cada ronda
 un jugador planea los tiros de sus totopos (0 a 3), luego el otro, y al final
 todas las fichas se mueven al mismo tiempo. Los hongos de las esquinas rebotan con impulso extra. Gana el primero en anotar 3 goles; si se llega a 50 jugadas, gana quien lleve mas goles o queda empate.
 Proyecto final de Programacion Orientada a Objetos, hecho con C++17 y [raylib](https://www.raylib.com/).
