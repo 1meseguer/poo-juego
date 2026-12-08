@@ -15,10 +15,10 @@ enum Boton { Jugar, Instrucciones, Configuracion, Salir, CantidadBotones };
 }
 
 void DibujarFondoDeMenu(const FondoMenu& fondo, float tiempo) {
-    if (!fondo.Dibujar()) FondoJuego::Dibujar(tiempo, false);
+    if (!fondo.Dibujar()) FondoJuego::Dibujar(tiempo, false);   // si no hay fondo_menu usa el del juego sin banderines
 }
 
-EstadoMenu::EstadoMenu(Juego& juego) : Estado(juego), botones(CantidadBotones, 330.0f) {
+EstadoMenu::EstadoMenu(Juego& juego) : Estado(juego), botones(CantidadBotones, 330.0f) {   // el constructor ya prende la musica de menu, si ya sonaba no la reinicia
     juego.GetAudio().TocarMusicaDeMenu();
 }
 
@@ -26,7 +26,7 @@ void EstadoMenu::Actualizar(float delta_tiempo) {
     tiempo += delta_tiempo;
     fondo.Actualizar(delta_tiempo);
     switch (botones.Actualizar(juego.GetAudio())) {
-        case Jugar: juego.CambiarEstado<EstadoSeleccion>(); break;
+        case Jugar: juego.CambiarEstado<EstadoSeleccion>(); break;   // se cambia hasta el siguiente frame, no truena aunque se borre este menu
         case Instrucciones: juego.CambiarEstado<EstadoInstrucciones>(false); break;
         case Configuracion: juego.CambiarEstado<EstadoConfiguracion>(); break;
         case Salir: juego.Salir(); break;
@@ -34,18 +34,17 @@ void EstadoMenu::Actualizar(float delta_tiempo) {
     }
 }
 
-// assets/logo.png ajustado sin deformar; si no existe, el titulo en texto
 void EstadoMenu::DibujarLogo() const {
     const float centro_x = pantalla::ancho / 2.0f, centro_y = 180.0f;
-    const float latido = 1.0f + 0.02f * std::sin(tiempo * 3.0f);
+    const float latido = 1.0f + 0.02f * std::sin(tiempo * 3.0f);   // crece y se encoge poquito con el seno
     const Texture2D* logo = recursos.Textura("logo");
-    if (logo == nullptr) {
+    if (logo == nullptr) {   // sin logo.png escribe el titulo con la fuente
         const int tamano = static_cast<int>(84 * latido);
         vista::TextoCentradoConFuente(Fuentes::Titulo(), "TOTOPO STRIKE!", centro_x + 5, centro_y - tamano / 2.0f + 5, tamano, Color{120, 20, 20, 255});
         vista::TextoCentradoConFuente(Fuentes::Titulo(), "TOTOPO STRIKE!", centro_x, centro_y - tamano / 2.0f, tamano, vista::amarillo);
         return;
     }
-    const float escala = std::fmin(760.0f / logo->width, 220.0f / logo->height) * latido;   // Cabe en 760 x 220
+    const float escala = std::fmin(760.0f / logo->width, 220.0f / logo->height) * latido;
     const float ancho = logo->width * escala, alto = logo->height * escala;
     DrawTexturePro(*logo, {0, 0, (float)logo->width, (float)logo->height}, {centro_x, centro_y, ancho, alto}, {ancho / 2, alto / 2}, 0.0f, WHITE);
 }
@@ -54,7 +53,6 @@ void EstadoMenu::Dibujar() {
     const float centro_x = pantalla::ancho / 2.0f;
     DibujarFondoDeMenu(fondo, tiempo);
 
-    // Totopos flotando a los lados del logo
     for (int lado = 0; lado < 2; ++lado) {
         const Texture2D* imagen = recursos.Textura(lado == 0 ? "totopo_rojo" : "totopo_azul");
         if (imagen == nullptr) continue;

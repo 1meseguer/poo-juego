@@ -5,7 +5,6 @@
 #include "estados/menu_vertical.h"
 #include "vista/fondo_menu.h"
 
-// Controles, pantalla completa y pixelado (no, x2, x3).
 class EstadoConfiguracion : public Estado {
 public:
     explicit EstadoConfiguracion(Juego& juego);

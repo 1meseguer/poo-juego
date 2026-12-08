@@ -3,20 +3,15 @@
 
 #include "raylib.h"
 
-// Tipografias del juego. Busca tus archivos en assets/fonts/:
-//   titulo.ttf (o .otf)  -> titulos grandes
-//   texto.ttf  (o .otf)  -> botones, marcador y textos chicos
-// Si falta un archivo se usa la fuente de raylib.
-// Tambien recuerda que letras NO trae cada fuente: esas se dibujan con la
-// fuente de raylib, asi nunca aparece un "?" en su lugar.
+// static igual que el fondo, solo hay dos fuentes para todo
 class Fuentes {
 public:
-    static void Cargar();      // Despues de InitWindow
-    static void Descargar();   // Antes de CloseWindow
+    static void Cargar();
+    static void Descargar();
 
     static Font Titulo() { return titulo; }
     static Font Texto() { return texto; }
-    static bool TieneLetra(Font fuente, int letra);
+    static bool TieneLetra(Font fuente, int letra);   // si la fuente no trae la letra se usa la de raylib y ya no salen signos de interrogacion
 
 private:
     static Font CargarUna(const char* nombre, bool letras_que_tiene[256]);

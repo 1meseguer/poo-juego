@@ -3,7 +3,7 @@
 
 int main() {
     Juego juego("TOTOPO STRIKE!");
-    juego.CambiarEstado<EstadoMenu>();
+    juego.CambiarEstado<EstadoMenu>();   // arranca en el menu, de ahi cada pantalla pide la siguiente
     juego.Ejecutar();
     return 0;
 }

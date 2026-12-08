@@ -10,7 +10,7 @@ constexpr float separacion = 18.0f;
 }
 
 MenuVertical::MenuVertical(int cantidad, float primer_y, bool usar_w_s)
-    : cantidad(cantidad), primer_y(primer_y), usar_w_s(usar_w_s) {}
+    : cantidad(cantidad), primer_y(primer_y), usar_w_s(usar_w_s) {}   // en la pantalla de nombres va en false porque w y s son letras
 
 Rectangle MenuVertical::Boton(int indice) const {
     return {(pantalla::ancho - ancho_boton) / 2.0f, primer_y + indice * (alto_boton + separacion), ancho_boton, alto_boton};
@@ -36,7 +36,7 @@ int MenuVertical::Actualizar(Audio& audio) {
     for (int indice = 0; indice < cantidad; ++indice) {
         if (!CheckCollisionPointRec(GetMousePosition(), Boton(indice))) continue;
         const Vector2 movimiento = GetMouseDelta();
-        if (movimiento.x != 0.0f || movimiento.y != 0.0f) seleccion = indice;
+        if (movimiento.x != 0.0f || movimiento.y != 0.0f) seleccion = indice;   // solo si el mouse se movio, si no le gana al teclado
         if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) { seleccion = indice; activado = indice; }
     }
     if (IsKeyPressed(KEY_ENTER) || (usar_w_s && IsKeyPressed(KEY_SPACE))) activado = seleccion;

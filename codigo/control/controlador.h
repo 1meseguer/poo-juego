@@ -5,40 +5,30 @@
 #include "raylib.h"
 #include "logica/partida.h"
 
-// Un tiro: que ficha y con que impulso.
-struct Tiro {
-    int indice_ficha;
-    Vector2 impulso;
-};
-
-// Lo que la vista necesita para dibujar la flecha que se esta apuntando.
-struct Punteria {
+struct Punteria {   //  para dibujar la flecha
     bool activa = false;
     int indice_ficha = -1;
-    Vector2 direccion{1.0f, 0.0f};   // Vector de largo 1
-    float potencia = 0.0f;           // De 0 a 1
+    Vector2 direccion{1.0f, 0.0f};
+    float potencia = 0.0f;
 };
 
-// Clase base abstracta: "alguien que planea los tiros de un equipo".
-// EstadoJuego no sabe si detras hay una persona o la IA (polimorfismo).
+// base abstracta de quien mueve un equipo, la pantalla de juego no sabe si es humano o lo que sea
 class Controlador {
 public:
-    explicit Controlador(int equipo) : equipo(equipo) {}
-    virtual ~Controlador() = default;
+    explicit Controlador(int equipo) : equipo(equipo) {}   // cada controlador nace sabiendo de que equipo es
+    virtual ~Controlador() = default;   // virtual si o si, se borran desde unique_ptr a la base y sin esto no se limpia la hija
 
-    // Se llama cada frame. Planea tiros con partida.PlanearTiro()
-    // y avisa que termino con partida.TerminarTurno().
-    virtual void Pensar(Partida& partida, float delta_tiempo) = 0;
+    virtual void Pensar(Partida& partida) = 0;   // polimorfismo, se llama igual para los dos y cada tipo decide que hacer
     virtual const char* Nombre() const = 0;
 
     int Equipo() const { return equipo; }
     const Punteria& GetPunteria() const { return punteria; }
 
 protected:
-    std::vector<int> MisFichas(const Partida& partida) const;  // Indices en Partida::Fichas()
+    std::vector<int> MisFichas(const Partida& partida) const;   // protected para que lo usen las hijas
 
     int equipo;
-    Punteria punteria;
+    Punteria punteria;   // la hija la llena y la vista la lee
 };
 
 #endif

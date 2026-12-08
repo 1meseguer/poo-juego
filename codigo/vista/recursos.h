@@ -5,11 +5,9 @@
 #include <memory>
 #include <string>
 #include "raylib.h"
-#include "vista/pixelado.h"
+#include "vista/textura_cargada.h"
 
-// Carga las imagenes de assets/ (RAII: se liberan en el destructor).
-// Si falta un archivo, Textura() devuelve nullptr y la vista usa un respaldo.
-// Las texturas respetan el filtro pixelado.
+// las imagenes de las pantallas, cada pantalla tiene su copia y se liberan solas con el map de unique_ptr
 class Recursos {
 public:
     Recursos();
@@ -19,7 +17,7 @@ public:
 private:
     void Cargar(const std::string& nombre);
 
-    std::map<std::string, std::unique_ptr<TexturaPixelable>> texturas;
+    std::map<std::string, std::unique_ptr<TexturaCargada>> texturas;
 };
 
 #endif

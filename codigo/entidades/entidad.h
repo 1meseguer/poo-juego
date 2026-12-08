@@ -3,35 +3,32 @@
 
 #include "raylib.h"
 
-// Clase base abstracta de todo objeto fisico de la cancha (fichas, balon y rebotadores).
-// Los atributos son protected: solo cambian con metodos que tienen sentido
-// en el juego (Mover, Impulso, Colocar, Empujar, Rebotar).
+// base de todo lo que rueda o choca, ficha balon y rebotador heredan de aqui para no repetir posicion velocidad y masa
 class Entidad {
 public:
-    Entidad(Vector2 posicion, float radio, float masa, float friccion);
-    virtual ~Entidad() = default;
+    Entidad(Vector2 posicion, float radio, float masa, float friccion);   // las hijas mandan sus numeros por aqui y ya quedan listas
+    virtual ~Entidad() = default;   // virtual por si alguna vez se borra una hija desde un puntero a entidad
 
-    // Un paso de fisica. Es virtual para que cada tipo agregue lo suyo (el balon deja estela).
-    virtual void Actualizar(float delta_tiempo) { Mover(delta_tiempo); }
+    virtual void Actualizar(float delta_tiempo) { Mover(delta_tiempo); }   // por default solo se mueve, balon y rebotador lo cambian
 
     void Mover(float delta_tiempo);
-    void Impulso(Vector2 impulso);                       // velocidad += impulso / masa
-    void Colocar(Vector2 nueva_posicion);                // Teletransporta y detiene
-    void Empujar(Vector2 desplazamiento);                // Separa cuerpos encimados
-    float Rebotar(Vector2 normal, float restitucion);    // Devuelve la rapidez del impacto
+    void Impulso(Vector2 impulso);
+    void Colocar(Vector2 nueva_posicion);
+    void Empujar(Vector2 desplazamiento);
+    float Rebotar(Vector2 normal, float restitucion);
     void Detener() { velocidad = {0.0f, 0.0f}; }
 
-    virtual Color ColorBase() const = 0;           // Color de respaldo si falta la imagen
-    virtual const char* NombreSprite() const = 0;  // Nombre de la imagen en assets/
-    virtual float EscalaDeDibujo() const { return 1.0f; }   // Para animaciones (el rebotador se infla)
+    // puras virtuales, cada hija dice su color y su sprite y la vista dibuja sin saber cual es
+    virtual Color ColorBase() const = 0;
+    virtual const char* NombreSprite() const = 0;
+    virtual float EscalaDeDibujo() const { return 1.0f; }   // solo el rebotador la cambia para inflarse
 
     Vector2 Posicion() const { return posicion; }
     Vector2 Velocidad() const { return velocidad; }
     float Radio() const { return radio; }
     float Masa() const { return masa; }
-    float Friccion() const { return friccion; }
-    float Angulo() const { return angulo; }        // Grados, para girar la imagen
-    bool Quieto() const { return velocidad.x == 0.0f && velocidad.y == 0.0f; }
+    float Angulo() const { return angulo; }
+    bool Quieto() const { return velocidad.x == 0.0f && velocidad.y == 0.0f; }   // mover la deja en cero exacto cuando va lento, por eso se compara con 0
 
 protected:
     Vector2 posicion;
@@ -40,7 +37,7 @@ protected:
     float masa;
     float friccion;
     float angulo = 0.0f;
-    float giro = 1.0f;   // Que tanto gira la imagen al deslizarse
+    float giro = 1.0f;   // que tanto rueda la imagen, no afecta la fisica
 };
 
 #endif

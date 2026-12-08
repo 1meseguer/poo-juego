@@ -5,19 +5,18 @@
 #include "control/controlador.h"
 #include "logica/apuntar.h"
 
-// Jugador humano: planea con el mouse (click en su totopo y arrastrar).
-// Puede planear 0, 1, 2 o 3 fichas y termina con ENTER o el boton.
+// hereda equipo y punteria, solo le agrega el mouse y el nombre
 class ControladorHumano : public Controlador {
 public:
     ControladorHumano(int equipo, std::string nombre);
 
-    void Pensar(Partida& partida, float delta_tiempo) override;
+    void Pensar(Partida& partida) override;   // override de la virtual, aqui se lee el mouse
     const char* Nombre() const override { return nombre.c_str(); }
 
 private:
     std::string nombre;
     Apuntar apuntar;
-    int ficha_agarrada = -1;   // Indice en Partida::Fichas() de la ficha que se esta arrastrando
+    int ficha_agarrada = -1;
 };
 
 #endif

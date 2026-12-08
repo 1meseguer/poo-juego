@@ -1,10 +1,9 @@
 #include "entidades/rebotador.h"
 
-// Masa enorme: en los choques casi no se mueve y todo el rebote se lo lleva el otro
-Rebotador::Rebotador(Vector2 posicion) : Entidad(posicion, radio_rebotador, 1000000.0f, 0.0f) {}
+Rebotador::Rebotador(Vector2 posicion) : Entidad(posicion, radio_rebotador, 1000000.0f, 0.0f) {}   // masa gigante y cero friccion
 
 void Rebotador::Actualizar(float delta_tiempo) {
-    Detener();   // Por si un choque le dio un poquito de velocidad
-    inflado -= delta_tiempo * 5.0f;
+    Detener();   // se resetea cada frame por si un choque le paso tantita velocidad
+    inflado -= delta_tiempo * 5.0f; 
     if (inflado < 0.0f) inflado = 0.0f;
 }

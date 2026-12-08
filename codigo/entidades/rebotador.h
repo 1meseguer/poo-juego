@@ -3,24 +3,23 @@
 
 #include "entidades/entidad.h"
 
-// Hongo fijo de las esquinas: no se mueve y hace rebotar con impulso extra.
-// Hereda de Entidad para usar los mismos choques y el mismo dibujo que fichas y balon.
+// hereda para poder chocar con la misma funcion que las fichas, pero nunca se mueve
 class Rebotador : public Entidad {
 public:
     static constexpr float radio_rebotador = 40.0f;
-    static constexpr float restitucion = 1.3f;   // Mas de 1: sale mas rapido de lo que llego
+    static constexpr float restitucion = 1.3f;   // mas de 1 a proposito, regresa la cosa mas rapido de lo que llego
 
     explicit Rebotador(Vector2 posicion);
 
-    void Actualizar(float delta_tiempo) override;   // Polimorfismo: no se mueve, solo baja el "inflado"
+    void Actualizar(float delta_tiempo) override;
     Color ColorBase() const override { return Color{230, 90, 120, 255}; }
     const char* NombreSprite() const override { return "rebotador"; }
-    float EscalaDeDibujo() const override { return 1.0f + 0.25f * inflado; }
+    float EscalaDeDibujo() const override { return 1.0f + 0.25f * inflado; }   // se infla cuando le pegan y se va desinflando
 
-    void Golpear() { inflado = 1.0f; }   // Se infla un instante cuando algo le pega
+    void Golpear() { inflado = 1.0f; }
 
 private:
-    float inflado = 0.0f;   // De 1 (recien golpeado) a 0
+    float inflado = 0.0f;
 };
 
 #endif

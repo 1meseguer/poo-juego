@@ -1,10 +1,10 @@
 build/
+out/
+*.exe
 
 .vscode/
 .cache/
 compile_commands.json
-
-*.exe
 
 .DS_store
 Thumbs.db

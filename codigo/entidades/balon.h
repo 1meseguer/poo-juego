@@ -3,7 +3,7 @@
 
 #include "entidades/entidad.h"
 
-// El balon: mas ligero y con menos friccion que una ficha, y deja estela.
+// mas ligero que la ficha, mismo codigo de fisica por herencia
 class Balon : public Entidad {
 public:
     static constexpr float radio_balon = 16.0f;
@@ -11,11 +11,11 @@ public:
 
     explicit Balon(Vector2 posicion);
 
-    void Actualizar(float delta_tiempo) override;   // Polimorfismo: fisica del padre + estela
+    void Actualizar(float delta_tiempo) override;   // se mueve igual que todos y aparte actualiza la estela
     Color ColorBase() const override { return RAYWHITE; }
     const char* NombreSprite() const override { return "balon"; }
 
-    const Vector2* Estela() const { return estela; }   // Ultimas posiciones, para dibujar
+    const Vector2* Estela() const { return estela; }
 
 private:
     Vector2 estela[largo_estela]{};

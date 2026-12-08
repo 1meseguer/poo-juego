@@ -29,10 +29,18 @@ target_link_libraries(${PROJECT_NAME} PRIVATE raylib)
 if (MINGW)
     target_link_options(${PROJECT_NAME} PRIVATE -static)
 endif()
+if (MSVC)
+    # visual studio tiene que leer el codigo como utf-8 por las ñ de los comentarios
+    target_compile_options(${PROJECT_NAME} PRIVATE /utf-8)
+endif()
 
-# Copia assets/ (sprites, fuentes, audio, fondo del menu) junto al ejecutable
-# en CADA compilacion, aunque el codigo no haya cambiado.
+# copia assets junto al ejecutable en cada compilacion, aunque el codigo no haya cambiado
 add_custom_target(copiar_assets ALL
     COMMAND ${CMAKE_COMMAND} -E copy_directory
             ${CMAKE_SOURCE_DIR}/assets ${CMAKE_BINARY_DIR}/assets)
 add_dependencies(${PROJECT_NAME} copiar_assets)
+
+# visual studio a veces deja el exe en debug o release, ahi tambien se copian
+add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+            ${CMAKE_SOURCE_DIR}/assets $<TARGET_FILE_DIR:${PROJECT_NAME}>/assets)

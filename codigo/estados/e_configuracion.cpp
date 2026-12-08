@@ -4,11 +4,10 @@
 #include "nucleo/juego.h"
 #include "nucleo/pantalla.h"
 #include "vista/botones.h"
-#include "vista/pixelado.h"
 #include "vista/texto.h"
 
 namespace {
-enum Boton { Controles, PantallaCompleta, Pixelado, Volver, CantidadBotones };
+enum Boton { Controles, PantallaCompleta, Volver, CantidadBotones };
 }
 
 EstadoConfiguracion::EstadoConfiguracion(Juego& juego) : Estado(juego), botones(CantidadBotones, 230.0f) {
@@ -21,13 +20,10 @@ void EstadoConfiguracion::Actualizar(float delta_tiempo) {
     if (IsKeyPressed(KEY_ESCAPE)) { juego.CambiarEstado<EstadoMenu>(); return; }
 
     const int activado = botones.Actualizar(juego.GetAudio());
-    const int direccion = botones.DireccionHorizontal();   // Izquierda/derecha cambian el valor
-    const int seleccion = botones.Seleccion();
+    const int direccion = botones.DireccionHorizontal();
 
-    if (activado == Controles) juego.CambiarEstado<EstadoInstrucciones>(true);
-    if (activado == PantallaCompleta || (seleccion == PantallaCompleta && direccion != 0)) juego.AlternarPantallaCompleta();
-    if (activado == Pixelado) juego.CambiarPixelado(1);
-    if (seleccion == Pixelado && direccion != 0) juego.CambiarPixelado(direccion);
+    if (activado == Controles) juego.CambiarEstado<EstadoInstrucciones>(true);   // true para que volver regrese aqui y no al menu
+    if (activado == PantallaCompleta || (botones.Seleccion() == PantallaCompleta && direccion != 0)) juego.AlternarPantallaCompleta();
     if (activado == Volver) juego.CambiarEstado<EstadoMenu>();
 }
 
@@ -37,8 +33,6 @@ void EstadoConfiguracion::Dibujar() {
 
     botones.Dibujar({"CONTROLES",
                      juego.PantallaCompleta() ? "PANTALLA COMPLETA   SI" : "PANTALLA COMPLETA   NO",
-                     TextFormat("PIXELADO   %s", pixelado::Nombre(juego.NivelPixelado())),
                      "VOLVER"});
     vista::DibujarFlechasLaterales(botones.Boton(PantallaCompleta), botones.Seleccion() == PantallaCompleta);
-    vista::DibujarFlechasLaterales(botones.Boton(Pixelado), botones.Seleccion() == Pixelado);
 }

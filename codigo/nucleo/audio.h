@@ -5,26 +5,19 @@
 #include <vector>
 #include "raylib.h"
 
-// Musica y efectos de sonido (RAII: abre el audio en el constructor y lo cierra en el destructor).
-// Archivos en assets/audio/ (sirven .ogg, .mp3 o .wav):
-//   musica_menu            -> se repite en todas las pantallas de menu
-//   partido/ (carpeta)     -> todas las canciones de esta carpeta suenan en el partido,
-//                             una tras otra y en orden aleatorio
-//   golpe, rebote, lanzar, gol, click -> efectos
-// Si falta un archivo, ese sonido no suena y el juego sigue normal.
+// se abre el audio en el constructor y se cierra en el destructor, asi nunca queda nada cargado
 class Audio {
 public:
     enum class Efecto { Golpe, Rebote, Lanzar, Gol, Click, Cantidad };
 
     Audio();
     ~Audio();
-    Audio(const Audio&) = delete;
+    Audio(const Audio&) = delete;   // no copiar, se descargarian los sonidos dos veces
     Audio& operator=(const Audio&) = delete;
 
-    void Actualizar();   // Cada frame: mantiene la musica sonando y pasa a la siguiente cancion
-    void Reproducir(Efecto efecto, float intensidad = 1.0f);   // intensidad de 0 a 1
+    void Actualizar();   // llamar cada frame o la musica se corta
+    void Reproducir(Efecto efecto, float intensidad = 1.0f);
 
-    // Si ya esta sonando esa musica no se reinicia
     void TocarMusicaDeMenu();
     void TocarMusicaDePartido();
 
@@ -45,7 +38,7 @@ private:
     Lista lista_actual = Lista::Ninguna;
     std::string cancion_de_menu;
     std::vector<std::string> canciones_de_partido;
-    int ultima_cancion_de_partido = -1;
+    int ultima_cancion_de_partido = -1;   // para no repetir la misma dos veces seguidas
 
     Sound efectos[cantidad_efectos]{};
     bool hay_efecto[cantidad_efectos]{};

@@ -27,7 +27,7 @@ const Linea lineas[] = {
     {"Despues de 50 jugadas gana quien lleve mas goles, o queda empate.", false},
     {"1 CONTRA 1", true},
     {"Antes de cada turno se avisa para que el rival se voltee o se tape los ojos (la primera vez con un boton).", false},
-    {"ESC durante el partido abre la pausa. F11 pantalla completa. F2 pixelado.", false},
+    {"ESC durante el partido abre la pausa. F11 pantalla completa.", false},
 };
 }
 

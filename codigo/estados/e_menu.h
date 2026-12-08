@@ -6,7 +6,7 @@
 #include "vista/recursos.h"
 #include "vista/fondo_menu.h"
 
-// Portada: logo y botones JUGAR, INSTRUCCIONES, CONFIGURACION y SALIR.
+// una pantalla mas que hereda de estado, el juego la corre igual que las otras
 class EstadoMenu : public Estado {
 public:
     explicit EstadoMenu(Juego& juego);
@@ -23,8 +23,7 @@ private:
     float tiempo = 0.0f;
 };
 
-// Fondo de las pantallas de menu: foto o video de fondo_menu, o si no hay,
-// degradado con papel picado. Lo usan todas las pantallas de menu.
+// la comparten menu, seleccion, config e instrucciones
 void DibujarFondoDeMenu(const FondoMenu& fondo, float tiempo);
 
 #endif

@@ -3,14 +3,12 @@
 #include <cmath>
 
 namespace {
-// La fuente de raylib necesita mas espacio entre letras que una TTF
 float Espaciado(Font fuente, int tamano) {
     return (fuente.texture.id == GetFontDefault().texture.id) ? tamano / 10.0f : tamano * 0.03f;
 }
 
-// Fuente con la que se dibuja una letra: la pedida si la trae, si no la de raylib
 Font FuenteParaLetra(Font fuente, int letra) {
-    return Fuentes::TieneLetra(fuente, letra) ? fuente : GetFontDefault();
+    return Fuentes::TieneLetra(fuente, letra) ? fuente : GetFontDefault();   // aqui se arregla lo de los signos raros, letra por letra
 }
 
 float AvanceDeLetra(Font fuente, int letra, int tamano) {
@@ -19,8 +17,7 @@ float AvanceDeLetra(Font fuente, int letra, int tamano) {
     return avance * tamano / fuente.baseSize;
 }
 
-// Recorre el texto letra por letra; si dibujar es true tambien las pinta. Devuelve el ancho.
-float RecorrerTexto(Font fuente, const char* texto, Vector2 posicion, int tamano, Color color, bool dibujar) {
+float RecorrerTexto(Font fuente, const char* texto, Vector2 posicion, int tamano, Color color, bool dibujar) {   // la misma vuelta sirve para medir y para dibujar, asi el centrado no se descuadra
     float x = posicion.x;
     bool primera = true;
     for (int bytes = 0; *texto != '\0'; texto += bytes) {
@@ -39,7 +36,7 @@ namespace vista {
 
 void TextoCentradoConFuente(Font fuente, const char* texto, float centro_x, float y, int tamano, Color color) {
     const float ancho = RecorrerTexto(fuente, texto, {0, 0}, tamano, color, false);
-    RecorrerTexto(fuente, texto, {std::round(centro_x - ancho / 2.0f), std::round(y)}, tamano, color, true);
+    RecorrerTexto(fuente, texto, {std::round(centro_x - ancho / 2.0f), std::round(y)}, tamano, color, true);   // redondeo para que las letras no se vean borrosas
 }
 
 void TextoCentrado(const char* texto, float centro_x, float y, int tamano, Color color) {
@@ -56,7 +53,7 @@ float AnchoTexto(const char* texto, int tamano) {
 }
 
 int TamanoQueCabe(const char* texto, int tamano, float ancho_maximo) {
-    while (tamano > 10 && AnchoTexto(texto, tamano) > ancho_maximo) --tamano;
+    while (tamano > 10 && AnchoTexto(texto, tamano) > ancho_maximo) --tamano;   // le baja hasta que quepa, para nombres largos
     return tamano;
 }
 

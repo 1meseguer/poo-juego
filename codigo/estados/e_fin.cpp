@@ -22,7 +22,7 @@ EstadoFin::EstadoFin(Juego& juego, int ganador, int goles_rojo, int goles_azul,
     const Color color_principal = vista::ColorEquipo(ganador < 0 ? 0 : ganador);
     const Color colores[] = {color_principal, YELLOW, RAYWHITE, ORANGE, color_principal};
     for (PapelitoConfeti& papelito : confeti) {
-        papelito.posicion = {Aleatorio(0, pantalla::ancho), Aleatorio(-700, -10)};
+        papelito.posicion = {Aleatorio(0, pantalla::ancho), Aleatorio(-700, -10)};   // arrancan arriba de la pantalla con velocidad al azar, casi todo hacia abajo
         papelito.velocidad = {Aleatorio(-40, 40), Aleatorio(90, 220)};
         papelito.color = colores[GetRandomValue(0, 4)];
         papelito.angulo = Aleatorio(0, 360);
@@ -32,18 +32,18 @@ EstadoFin::EstadoFin(Juego& juego, int ganador, int goles_rojo, int goles_azul,
 void EstadoFin::Actualizar(float delta_tiempo) {
     tiempo += delta_tiempo;
     for (PapelitoConfeti& papelito : confeti) {
-        papelito.posicion = Vector2Add(papelito.posicion, Vector2Scale(papelito.velocidad, delta_tiempo));
+        papelito.posicion = Vector2Add(papelito.posicion, Vector2Scale(papelito.velocidad, delta_tiempo));   // velocidad constante, sin gravedad, posicion += velocidad * dt y ya
         papelito.angulo += 180.0f * delta_tiempo;
-        if (papelito.posicion.y > pantalla::alto + 10) papelito.posicion.y = -10;   // Vuelve a caer desde arriba
+        if (papelito.posicion.y > pantalla::alto + 10) papelito.posicion.y = -10;   // al salir por abajo lo regreso arriba, asi nunca se acaba
     }
 
     const int activado = botones.Actualizar(juego.GetAudio());
-    if (activado == Revancha) juego.CambiarEstado<EstadoJuego>(nombres[0], nombres[1]);   // Mismos nombres
+    if (activado == Revancha) juego.CambiarEstado<EstadoJuego>(nombres[0], nombres[1]);   // mismos nombres, partida nueva desde cero
     if (activado == IrAlMenu || IsKeyPressed(KEY_ESCAPE)) juego.CambiarEstado<EstadoMenu>();
 }
 
 void EstadoFin::DibujarTotopo(int equipo, float x, float desfase) const {
-    const float y = 250 - std::fabs(std::sin(tiempo * 3.0f + desfase)) * 30.0f;   // Rebota
+    const float y = 250 - std::fabs(std::sin(tiempo * 3.0f + desfase)) * 30.0f;   // brinquito con el valor absoluto del seno
     const Texture2D* imagen = recursos.Textura(equipo == 0 ? "totopo_rojo" : "totopo_azul");
     if (imagen == nullptr) { DrawCircleV({x, y}, 80, vista::ColorEquipo(equipo)); return; }
     const float tamano = 200.0f;

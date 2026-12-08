@@ -6,7 +6,6 @@
 #include "estados/menu_vertical.h"
 #include "vista/recursos.h"
 
-// Fin del partido: ganador (o empate), marcador final, revancha o menu.
 class EstadoFin : public Estado {
 public:
     EstadoFin(Juego& juego, int ganador, int goles_rojo, int goles_azul,
@@ -16,7 +15,7 @@ public:
     void Dibujar() override;
 
 private:
-    struct PapelitoConfeti {
+    struct PapelitoConfeti {   // cada papelito con su posicion y velocidad propia
         Vector2 posicion, velocidad;
         Color color;
         float angulo;
@@ -25,7 +24,7 @@ private:
 
     void DibujarTotopo(int equipo, float x, float desfase) const;
 
-    int ganador;   // -1 = empate
+    int ganador;
     int goles[2];
     std::string nombres[2];
     MenuVertical botones;

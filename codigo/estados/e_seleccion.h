@@ -6,7 +6,6 @@
 #include "estados/menu_vertical.h"
 #include "vista/fondo_menu.h"
 
-// Antes de jugar: escribir los nombres de los dos equipos.
 class EstadoSeleccion : public Estado {
 public:
     explicit EstadoSeleccion(Juego& juego);
@@ -15,7 +14,7 @@ public:
     void Dibujar() override;
 
 private:
-    void Escribir(std::string& nombre);   // Lee el teclado y edita el nombre
+    void Escribir(std::string& nombre);
     void IniciarPartido();
 
     MenuVertical botones;

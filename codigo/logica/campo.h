@@ -3,8 +3,7 @@
 
 #include "raylib.h"
 
-// Medidas de la cancha. Solo datos y consultas, no dibuja.
-// La porteria izquierda la defiende el equipo 0 (rojo) y la derecha el equipo 1 (azul).
+// solo medidas, todo sale de area, si se mueve la cancha se cambia aqui
 struct Campo {
     Rectangle area{140.0f, 120.0f, 1000.0f, 540.0f};
     float ancho_porteria = 170.0f;
@@ -19,13 +18,10 @@ struct Campo {
     float PosteDeArriba() const { return Centro().y - ancho_porteria / 2.0f; }
     float PosteDeAbajo() const { return Centro().y + ancho_porteria / 2.0f; }
 
-    // Rectangulo de la red de la porteria que defiende un equipo
-    Rectangle Porteria(int equipo) const {
+    Rectangle Porteria(int equipo) const {   // equipo 0 defiende la izquierda y 1 la derecha
         const float x = (equipo == 0) ? Izquierda() - fondo_porteria : Derecha();
         return {x, PosteDeArriba(), fondo_porteria, ancho_porteria};
     }
-    // Centro de la linea de gol que defiende un equipo
-    Vector2 CentroPorteria(int equipo) const { return {(equipo == 0) ? Izquierda() : Derecha(), Centro().y}; }
 };
 
 #endif
