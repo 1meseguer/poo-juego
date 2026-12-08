@@ -6,7 +6,6 @@
 #include "vista/recursos.h"
 #include "vista/fondo_menu.h"
 
-// una pantalla mas que hereda de estado, el juego la corre igual que las otras
 class EstadoMenu : public Estado {
 public:
     explicit EstadoMenu(Juego& juego);
@@ -23,7 +22,6 @@ private:
     float tiempo = 0.0f;
 };
 
-// la comparten menu, seleccion, config e instrucciones
 void DibujarFondoDeMenu(const FondoMenu& fondo, float tiempo);
 
 #endif

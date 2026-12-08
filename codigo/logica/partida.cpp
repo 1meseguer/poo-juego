@@ -5,19 +5,19 @@
 #include <initializer_list>
 
 namespace {
-constexpr int sub_pasos = 4;   // cada frame se parte en 4 para que el balon rapido no atraviese nada
-constexpr float tiempo_maximo_movimiento = 8.0f;   // por si algo se queda rodando eterno
+constexpr int sub_pasos = 4;   // frames
+constexpr float tiempo_maximo_movimiento = 8.0f; 
 }
 
-Partida::Partida() : marcador(goles_para_ganar), balon(campo.Centro()) {   // ojo el orden, campo se declara antes que balon en el .h, si no centro sale basura
+Partida::Partida() : marcador(goles_para_ganar), balon(campo.Centro()) {  
     const float separacion = Rebotador::radio_rebotador;
-    // un rebotador en cada esquina, metido su radio para que no se salga
+    
     for (float x : {campo.Izquierda() + separacion, campo.Derecha() - separacion})
         for (float y : {campo.Arriba() + separacion, campo.Abajo() - separacion})
             rebotadores.emplace_back(Vector2{x, y});
 
     ColocarSaque(0);
-    fase = Fase::Presentacion;   // colocarsaque deja planeando, lo regreso para que salga el letrero
+    fase = Fase::Presentacion;   
     tiempo_restante = tiempo_presentacion;
 }
 
@@ -26,7 +26,7 @@ void Partida::ColocarSaque(int equipo_que_saca) {
     fichas.clear();
     for (int equipo = 0; equipo < 2; ++equipo) {
         const float lado = (equipo == 0) ? -1.0f : 1.0f;
-        const float distancia_frente = (equipo == equipo_que_saca) ? 90.0f : 170.0f;   // el que saca queda mas cerca del balon
+        const float distancia_frente = (equipo == equipo_que_saca) ? 90.0f : 170.0f;   // para que el que saque mas cerca del balon
         fichas.emplace_back(Vector2{centro.x + lado * distancia_frente, centro.y}, equipo);
         fichas.emplace_back(Vector2{centro.x + lado * 300.0f, centro.y - 140.0f}, equipo);
         fichas.emplace_back(Vector2{centro.x + lado * 300.0f, centro.y + 140.0f}, equipo);

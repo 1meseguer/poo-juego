@@ -5,7 +5,7 @@
 #include "raylib.h"
 #include "entidades/entidad.h"
 
-// arrastre del mouse, el humano tiene uno, no sabe nada de turnos
+// arrastre del mouse, el humano tiene uno
 class Apuntar {
 public:
     static constexpr float arrastre_maximo = 220.0f;

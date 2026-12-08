@@ -22,7 +22,7 @@ void EstadoConfiguracion::Actualizar(float delta_tiempo) {
     const int activado = botones.Actualizar(juego.GetAudio());
     const int direccion = botones.DireccionHorizontal();
 
-    if (activado == Controles) juego.CambiarEstado<EstadoInstrucciones>(true);   // true para que volver regrese aqui y no al menu
+    if (activado == Controles) juego.CambiarEstado<EstadoInstrucciones>(true);   
     if (activado == PantallaCompleta || (botones.Seleccion() == PantallaCompleta && direccion != 0)) juego.AlternarPantallaCompleta();
     if (activado == Volver) juego.CambiarEstado<EstadoMenu>();
 }

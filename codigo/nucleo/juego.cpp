@@ -8,11 +8,11 @@
 Juego::Juego(const char* titulo) {
     SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_RESIZABLE);
     InitWindow(pantalla::ancho, pantalla::alto, titulo);
-    SetExitKey(KEY_NULL);   // esc ya no cierra, lo usa la pausa
+    SetExitKey(KEY_NULL);   
     SetTargetFPS(60);
     SetWindowMinSize(640, 360);
 
-    // la ventana arranca al tamaño que quepa en el monitor sin pasarse de 1080p
+
     const int monitor = GetCurrentMonitor();
     const float escala = std::min({1.0f, GetMonitorWidth(monitor) * 0.9f / pantalla::ancho_interno,
                                    GetMonitorHeight(monitor) * 0.85f / pantalla::alto_interno});
@@ -23,19 +23,19 @@ Juego::Juego(const char* titulo) {
 
     Fuentes::Cargar();
     FondoJuego::Cargar();
-    audio = std::make_unique<Audio>();   // despues de initwindow o no jala
+    audio = std::make_unique<Audio>();  
     lienzo = LoadRenderTexture(pantalla::ancho_interno, pantalla::alto_interno);
     SetTextureFilter(lienzo.texture, TEXTURE_FILTER_BILINEAR);
 }
 
 Juego::~Juego() {
-    estado_actual.reset();   // primero las pantallas porque todavia usan audio y texturas
+    estado_actual.reset();   
     estado_siguiente.reset();
     audio.reset();
     UnloadRenderTexture(lienzo);
     FondoJuego::Descargar();
     Fuentes::Descargar();
-    CloseWindow();   // siempre al final
+    CloseWindow();  
 }
 
 void Juego::AlternarPantallaCompleta() {
@@ -51,7 +51,6 @@ void Juego::MostrarAviso(const char* texto) {
 Rectangle Juego::AreaEnLaVentana() const {
     const float ancho_ventana = static_cast<float>(GetScreenWidth());
     const float alto_ventana = static_cast<float>(GetScreenHeight());
-    // escala parejo y centra, lo que sobra queda en negro
     const float escala = std::min(ancho_ventana / pantalla::ancho, alto_ventana / pantalla::alto);
     const float ancho = pantalla::ancho * escala, alto = pantalla::alto * escala;
     return {(ancho_ventana - ancho) / 2.0f, (alto_ventana - alto) / 2.0f, ancho, alto};
@@ -71,19 +70,18 @@ void Juego::DibujarAviso(Rectangle area) const {
 
 void Juego::Ejecutar() {
     while (ejecutandose && !WindowShouldClose()) {
-        if (estado_siguiente) estado_actual = std::move(estado_siguiente);   // aqui si se cambia de pantalla, al inicio del frame
+        if (estado_siguiente) estado_actual = std::move(estado_siguiente);  
         if (!estado_actual) break;
 
         if (IsKeyPressed(KEY_F11)) AlternarPantallaCompleta();
 
         const Rectangle area = AreaEnLaVentana();
-        // el mouse se traduce a coords de 1280x720, si el click sale chueco revisar esto
         SetMouseOffset(static_cast<int>(-area.x), static_cast<int>(-area.y));
         SetMouseScale(pantalla::ancho / area.width, pantalla::alto / area.height);
 
         const float delta_tiempo = GetFrameTime();
         audio->Actualizar();
-        estado_actual->Actualizar(delta_tiempo);   // polimorfismo, no sabe que pantalla es y no le importa
+        estado_actual->Actualizar(delta_tiempo); 
         tiempo_aviso -= delta_tiempo;
 
         Camera2D camara_1080p{};
@@ -97,7 +95,7 @@ void Juego::Ejecutar() {
 
         BeginDrawing();
         ClearBackground(BLACK);
-        const Rectangle todo_el_lienzo = {0, 0, static_cast<float>(pantalla::ancho_interno), -static_cast<float>(pantalla::alto_interno)};   // alto negativo porque el render texture sale de cabeza
+        const Rectangle todo_el_lienzo = {0, 0, static_cast<float>(pantalla::ancho_interno), -static_cast<float>(pantalla::alto_interno)};   
         DrawTexturePro(lienzo.texture, todo_el_lienzo, area, {0, 0}, 0.0f, WHITE);
         DibujarAviso(area);
         EndDrawing();

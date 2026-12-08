@@ -5,12 +5,12 @@
 #include "control/controlador.h"
 #include "logica/apuntar.h"
 
-// hereda equipo y punteria, solo le agrega el mouse y el nombre
+// hereda equipo y punteria
 class ControladorHumano : public Controlador {
 public:
     ControladorHumano(int equipo, std::string nombre);
 
-    void Pensar(Partida& partida) override;   // override de la virtual, aqui se lee el mouse
+    void Pensar(Partida& partida) override; 
     const char* Nombre() const override { return nombre.c_str(); }
 
 private:

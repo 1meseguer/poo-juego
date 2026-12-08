@@ -5,17 +5,16 @@
 #include <vector>
 #include "raylib.h"
 
-// se abre el audio en el constructor y se cierra en el destructor, asi nunca queda nada cargado
 class Audio {
 public:
     enum class Efecto { Golpe, Rebote, Lanzar, Gol, Click, Cantidad };
 
     Audio();
     ~Audio();
-    Audio(const Audio&) = delete;   // no copiar, se descargarian los sonidos dos veces
+    Audio(const Audio&) = delete;   
     Audio& operator=(const Audio&) = delete;
 
-    void Actualizar();   // llamar cada frame o la musica se corta
+    void Actualizar();  
     void Reproducir(Efecto efecto, float intensidad = 1.0f);
 
     void TocarMusicaDeMenu();
@@ -38,7 +37,7 @@ private:
     Lista lista_actual = Lista::Ninguna;
     std::string cancion_de_menu;
     std::vector<std::string> canciones_de_partido;
-    int ultima_cancion_de_partido = -1;   // para no repetir la misma dos veces seguidas
+    int ultima_cancion_de_partido = -1;   
 
     Sound efectos[cantidad_efectos]{};
     bool hay_efecto[cantidad_efectos]{};

@@ -10,15 +10,14 @@
 
 class Juego {
 public:
-    explicit Juego(const char* titulo);   // abre ventana y carga todo lo global
-    ~Juego();   // aqui se cierra todo al reves de como se abrio
-    Juego(const Juego&) = delete;   // sin copias, si no se cerraria la ventana dos veces
+    explicit Juego(const char* titulo);   
+    ~Juego();  
+    Juego(const Juego&) = delete;  
     Juego& operator=(const Juego&) = delete;
 
     void Ejecutar();
     void Salir() { ejecutandose = false; }
 
-    // no cambia en seco, lo deja pendiente para el siguiente frame y asi no se borra la pantalla que esta corriendo
     template <typename TipoDeEstado, typename... Argumentos>
     void CambiarEstado(Argumentos&&... argumentos) {
         estado_siguiente = std::make_unique<TipoDeEstado>(*this, std::forward<Argumentos>(argumentos)...);
@@ -34,13 +33,12 @@ private:
     void MostrarAviso(const char* texto);
     void DibujarAviso(Rectangle area) const;
 
-    // puntero a la base, puede ser cualquier pantalla
     std::unique_ptr<Estado> estado_actual;
     std::unique_ptr<Estado> estado_siguiente;
     std::unique_ptr<Audio> audio;
     bool ejecutandose = true;
 
-    RenderTexture2D lienzo{};   // todo se dibuja aqui en 1080p y luego se escala a la ventana
+    RenderTexture2D lienzo{};
     std::string texto_aviso;
     float tiempo_aviso = 0.0f;
 };

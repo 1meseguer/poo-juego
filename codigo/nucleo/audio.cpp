@@ -89,7 +89,7 @@ void Audio::SiguienteCancionDePartido() {
 void Audio::Actualizar() {
     if (!hay_musica) return;
     UpdateMusicStream(musica);
-    if (lista_actual == Lista::Partido && !IsMusicStreamPlaying(musica)) SiguienteCancionDePartido();   // en partido cuando acaba una pone otra al azar
+    if (lista_actual == Lista::Partido && !IsMusicStreamPlaying(musica)) SiguienteCancionDePartido();   
 }
 
 void Audio::Reproducir(Efecto efecto, float intensidad) {
@@ -106,5 +106,5 @@ void Audio::CambiarVolumenMusica(float cambio) {
 
 void Audio::CambiarVolumenEfectos(float cambio) {
     volumen_efectos = Clamp(volumen_efectos + cambio, 0.0f, 1.0f);
-    Reproducir(Efecto::Click);   // suena para escuchar como quedo el volumen
+    Reproducir(Efecto::Click);  
 }
