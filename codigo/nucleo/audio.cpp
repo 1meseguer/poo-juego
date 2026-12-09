@@ -27,7 +27,7 @@ Audio::Audio() {
 
     cancion_de_menu = BuscarAudio("musica_menu");
     canciones_de_partido = CancionesDeCarpeta("audio/partido");
-    if (canciones_de_partido.empty() && !cancion_de_menu.empty()) canciones_de_partido.push_back(cancion_de_menu);   // si la carpeta esta vacia usa la del menu y ya
+    if (canciones_de_partido.empty() && !cancion_de_menu.empty()) canciones_de_partido.push_back(cancion_de_menu); 
     TraceLog(LOG_INFO, "TOTOPO: musica de menu: %s | canciones de partido: %d",
              cancion_de_menu.empty() ? "(no hay)" : cancion_de_menu.c_str(), static_cast<int>(canciones_de_partido.size()));
 

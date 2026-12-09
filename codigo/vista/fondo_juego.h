@@ -4,7 +4,6 @@
 #include <memory>
 #include "vista/textura_cargada.h"
 
-// todo static porque es uno solo para todo el juego, se carga y descarga desde juego
 class FondoJuego {
 public:
     static void Cargar();

@@ -16,7 +16,6 @@ const char* Nombre(int nivel) {
 
 Image Pixelar(const Image& original, int nivel) {
     Image copia = ImageCopy(original);
-    // La imagen se reduce (nivel x 2) veces: x1.1 -> 1/2.2 de su tamano, x1.5 -> 1/3, x2 -> 1/4, x3 -> 1/6
     const float divisores[cantidad_niveles] = {1.0f, 2.2f, 3.0f, 4.0f, 6.0f};
     const float divisor = divisores[nivel];
     ImageResize(&copia, std::max(8, static_cast<int>(original.width / divisor)), std::max(8, static_cast<int>(original.height / divisor)));
@@ -43,9 +42,9 @@ const Texture2D& TexturaPixelable::Obtener() const {
         Image pequena = pixelado::Pixelar(original, nivel);
         textura = LoadTextureFromImage(pequena);
         UnloadImage(pequena);
-        SetTextureFilter(textura, TEXTURE_FILTER_POINT);   // Sin suavizado: se ven los cuadritos
+        SetTextureFilter(textura, TEXTURE_FILTER_POINT);   
     }
-    SetTextureWrap(textura, TEXTURE_WRAP_CLAMP);   // Sin esto, el borde de abajo se mezcla con el de arriba
+    SetTextureWrap(textura, TEXTURE_WRAP_CLAMP);  
     nivel_aplicado = nivel;
     return textura;
 }

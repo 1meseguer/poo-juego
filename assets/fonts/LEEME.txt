@@ -1,8 +1,0 @@
-Pon aqui tus fuentes (.ttf u .otf) con estos nombres exactos:
-
-  titulo.ttf  -> titulos grandes: TOTOPO STRIKE!, GOOOL!, PAUSA, FIN DEL PARTIDO
-  texto.ttf   -> botones, marcador, HUD y textos chicos
-
-Puedes usar solo una de las dos. La que falte usa la fuente pixelada de raylib.
-Sirven .otf tambien (titulo.otf / texto.otf). Se cargan con acentos, ñ, ¡ y ¿.
-Despues de agregarlas vuelve a compilar (CMake las copia junto al ejecutable).

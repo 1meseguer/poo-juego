@@ -9,7 +9,7 @@
 #include <cstring>
 
 namespace {
-float FactorDeTamano(const char* nombre_sprite) {   // los png traen orilla transparente, esto los agranda para que el dibujo tape el circulo real
+float FactorDeTamano(const char* nombre_sprite) {   
     if (std::strcmp(nombre_sprite, "balon") == 0) return 1.09f;
     if (std::strcmp(nombre_sprite, "rebotador") == 0) return 1.05f;
     return 1.18f;

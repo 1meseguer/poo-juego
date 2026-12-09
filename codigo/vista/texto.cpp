@@ -8,7 +8,7 @@ float Espaciado(Font fuente, int tamano) {
 }
 
 Font FuenteParaLetra(Font fuente, int letra) {
-    return Fuentes::TieneLetra(fuente, letra) ? fuente : GetFontDefault();   // aqui se arregla lo de los signos raros, letra por letra
+    return Fuentes::TieneLetra(fuente, letra) ? fuente : GetFontDefault();   
 }
 
 float AvanceDeLetra(Font fuente, int letra, int tamano) {
@@ -17,7 +17,7 @@ float AvanceDeLetra(Font fuente, int letra, int tamano) {
     return avance * tamano / fuente.baseSize;
 }
 
-float RecorrerTexto(Font fuente, const char* texto, Vector2 posicion, int tamano, Color color, bool dibujar) {   // la misma vuelta sirve para medir y para dibujar, asi el centrado no se descuadra
+float RecorrerTexto(Font fuente, const char* texto, Vector2 posicion, int tamano, Color color, bool dibujar) {   
     float x = posicion.x;
     bool primera = true;
     for (int bytes = 0; *texto != '\0'; texto += bytes) {

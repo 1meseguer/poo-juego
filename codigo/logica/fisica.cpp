@@ -30,7 +30,7 @@ float ColisionEntidades(Entidad& primera, Entidad& segunda, float restitucion) {
     const Vector2 separacion = Vector2Subtract(segunda.Posicion(), primera.Posicion());
     const float distancia = Vector2Length(separacion);
     const float distancia_minima = primera.Radio() + segunda.Radio();
-    if (distancia >= distancia_minima) return 0.0f;   // no se tocan
+    if (distancia >= distancia_minima) return 0.0f;  
 
     const Vector2 normal = (distancia > 0.0001f) ? Vector2Scale(separacion, 1.0f / distancia) : Vector2{1.0f, 0.0f};  
 
@@ -81,7 +81,6 @@ float ColisionBordes(Entidad& entidad, const Campo& campo, bool puede_entrar_a_p
     impacto += RebotarSiSePaso(entidad, (posicion.y + radio) - campo.Abajo(), {0, -1}, restitucion_banda);
 
     posicion = entidad.Posicion();
-    // frente a la porteria se deja pasar al balon por la linea de fondo
     if (!(puede_entrar_a_porteria && frente_a_porteria)) {
         impacto += RebotarSiSePaso(entidad, campo.Izquierda() - (posicion.x - radio), {1, 0}, restitucion_banda);
         impacto += RebotarSiSePaso(entidad, (posicion.x + radio) - campo.Derecha(), {-1, 0}, restitucion_banda);
@@ -93,7 +92,7 @@ int DetectarGol(const Entidad& balon, const Campo& campo) {
     const Vector2 posicion = balon.Posicion();
     const float radio = balon.Radio();
     if (posicion.y < campo.PosteDeArriba() || posicion.y > campo.PosteDeAbajo()) return -1;
-    if (posicion.x + radio < campo.Izquierda()) return 1;   // gol hasta que el balon entra completo, como en el futbol
+    if (posicion.x + radio < campo.Izquierda()) return 1;  
     if (posicion.x - radio > campo.Derecha()) return 0;
     return -1;
 }

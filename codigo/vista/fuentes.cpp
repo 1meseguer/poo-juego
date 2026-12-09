@@ -11,7 +11,7 @@ bool Fuentes::texto_tiene[256]{};
 
 namespace {
 constexpr int tamano_de_carga = 96;
-constexpr int letra_que_no_existe = 0xE000;   // se pide una letra que ninguna fuente trae para ver como dibuja las faltantes
+constexpr int letra_que_no_existe = 0xE000;   
 
 bool MismaImagen(const Image& primera, const Image& segunda) {
     if (primera.width != segunda.width || primera.height != segunda.height) return false;
@@ -29,7 +29,7 @@ Font Fuentes::CargarUna(const char* nombre, bool letras_que_tiene[256]) {
     for (int letra = 32; letra <= 255; ++letra) letras.push_back(letra);
     letras.push_back(letra_que_no_existe);
     Font fuente = LoadFontEx(ruta.c_str(), tamano_de_carga, letras.data(), static_cast<int>(letras.size()));
-    if (fuente.texture.id == 0) return GetFontDefault();   // sin archivo o roto, se queda la de raylib
+    if (fuente.texture.id == 0) return GetFontDefault();  
     SetTextureFilter(fuente.texture, TEXTURE_FILTER_BILINEAR);
 
     const Image& imagen_faltante = fuente.glyphs[fuente.glyphCount - 1].image;
@@ -37,7 +37,7 @@ Font Fuentes::CargarUna(const char* nombre, bool letras_que_tiene[256]) {
         const int letra = fuente.glyphs[indice].value;
         const Image& imagen = fuente.glyphs[indice].image;
         const bool vacia = imagen.data == nullptr || imagen.width == 0;
-        if (letra != ' ' && (vacia || MismaImagen(imagen, imagen_faltante))) letras_que_tiene[letra] = false;   // si se ve igual a la faltante es que no la tiene
+        if (letra != ' ' && (vacia || MismaImagen(imagen, imagen_faltante))) letras_que_tiene[letra] = false;  
     }
     return fuente;
 }
@@ -49,7 +49,7 @@ void Fuentes::Cargar() {
 
 void Fuentes::Descargar() {
     const unsigned int id_por_defecto = GetFontDefault().texture.id;
-    if (titulo.texture.id != id_por_defecto) UnloadFont(titulo);   // la default no se descarga, esa la maneja raylib
+    if (titulo.texture.id != id_por_defecto) UnloadFont(titulo);  
     if (texto.texture.id != id_por_defecto) UnloadFont(texto);
 }
 

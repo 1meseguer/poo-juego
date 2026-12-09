@@ -71,7 +71,7 @@ private:
     int turno = 0;
     int equipo_que_empieza_jugada = 0;
     int ultimo_goleador = -1;
-    bool toco_el_balon[2]{};   // quien toco el balon en esta jugada para el autogol
+    bool toco_el_balon[2]{};   
     bool ultimo_gol_fue_autogol = false;
     int jugadas_terminadas = 0;
     int numero_turno = 1;

@@ -3,7 +3,6 @@
 
 #include "raylib.h"
 
-// solo medidas, todo sale de area, si se mueve la cancha se cambia aqui
 struct Campo {
     Rectangle area{140.0f, 120.0f, 1000.0f, 540.0f};
     float ancho_porteria = 170.0f;

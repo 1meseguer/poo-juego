@@ -4,7 +4,7 @@
 #include "raylib.h"
 
 namespace vista {
-// colores de todo el juego, si se cambian aqui cambian en todas las pantallas
+// colores de todo el juego
 constexpr Color rojo_equipo{214, 40, 52, 255};
 constexpr Color azul_equipo{40, 100, 220, 255};
 constexpr Color amarillo{255, 196, 64, 255};

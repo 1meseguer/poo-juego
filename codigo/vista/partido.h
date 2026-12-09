@@ -6,7 +6,6 @@
 #include "vista/recursos.h"
 
 namespace vista {
-// funciones sueltas, solo leen la partida y pintan, nunca la cambian
 void DibujarCampo(const Campo& campo, const Recursos& recursos);
 void DibujarEntidad(const Entidad& entidad, const Recursos& recursos);
 void DibujarEstela(const Balon& balon);

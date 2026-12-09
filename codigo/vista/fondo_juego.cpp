@@ -57,7 +57,7 @@ void FondoJuego::Dibujar(float tiempo, bool usar_foto) {
         const float ancho = textura.width * escala, alto = textura.height * escala;
         DrawTexturePro(textura, {0, 0, (float)textura.width, (float)textura.height},
                        {(ancho_pantalla - ancho) / 2, (alto_pantalla - alto) / 2, ancho, alto}, {0, 0}, 0.0f, WHITE);
-        DrawRectangle(0, 0, pantalla::ancho, pantalla::alto, Color{0, 0, 0, 100});   // oscurece la foto para que resalte la cancha
+        DrawRectangle(0, 0, pantalla::ancho, pantalla::alto, Color{0, 0, 0, 100});  
     } else {
         DrawRectangleGradientV(0, 0, pantalla::ancho, pantalla::alto, Color{28, 24, 48, 255}, Color{14, 40, 46, 255});
     }

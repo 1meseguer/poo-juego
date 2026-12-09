@@ -2,9 +2,9 @@
 
 TexturaCargada::TexturaCargada(Image imagen) {
     textura = LoadTextureFromImage(imagen);
-    UnloadImage(imagen);   // la imagen ya no hace falta, todo vive en la textura
+    UnloadImage(imagen);   
     SetTextureFilter(textura, TEXTURE_FILTER_BILINEAR);
-    SetTextureWrap(textura, TEXTURE_WRAP_CLAMP);   // clamp o sale una rayita en las orillas del papel picado
+    SetTextureWrap(textura, TEXTURE_WRAP_CLAMP);   
 }
 
 TexturaCargada::~TexturaCargada() {

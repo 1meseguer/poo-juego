@@ -42,7 +42,7 @@ void Partida::ColocarSaque(int equipo_que_saca) {
 bool Partida::PlanearTiro(int indice_ficha, Vector2 impulso) {
     if (fase != Fase::Planeando) return false;
     if (indice_ficha < 0 || indice_ficha >= static_cast<int>(fichas.size())) return false;
-    if (fichas[indice_ficha].Equipo() != turno) return false;   // que nadie mueva fichas del otro
+    if (fichas[indice_ficha].Equipo() != turno) return false;   
     tiros_planeados[indice_ficha] = impulso;
     return true;
 }
@@ -57,7 +57,6 @@ int Partida::TirosPlaneadosDelTurno() const {
 void Partida::TerminarTurno() {
     if (fase != Fase::Planeando) return;
 
-    // el primero solo pasa el turno, hasta que termina el segundo se lanza todo
     if (turno == equipo_que_empieza_jugada) {
         turno = 1 - turno;
         tiempo_restante = tiempo_turno;
@@ -66,12 +65,12 @@ void Partida::TerminarTurno() {
     }
 
     for (size_t indice = 0; indice < fichas.size(); ++indice)
-        if (tiros_planeados[indice]) {   // aqui salen todos los tiros juntos, cada impulso se suma a la velocidad que traia
+        if (tiros_planeados[indice]) {   
             fichas[indice].Impulso(*tiros_planeados[indice]);
             RegistrarEvento(TipoEvento::Lanzamiento, Vector2Length(*tiros_planeados[indice]));
         }
     tiros_planeados.assign(fichas.size(), std::nullopt);
-    toco_el_balon[0] = toco_el_balon[1] = false;   // jugada nueva, se borra quien toco
+    toco_el_balon[0] = toco_el_balon[1] = false; 
     fase = Fase::Moviendo;
     tiempo_moviendo = 0.0f;
 }
@@ -90,18 +89,18 @@ void Partida::Actualizar(float delta_tiempo) {
 
         case Fase::Moviendo: {
             tiempo_moviendo += delta_tiempo;
-            for (int paso = 0; paso < sub_pasos && fase == Fase::Moviendo; ++paso) PasoFisica(delta_tiempo / sub_pasos);   // dt chiquito en cada sub paso, si hay gol se corta ahi
+            for (int paso = 0; paso < sub_pasos && fase == Fase::Moviendo; ++paso) PasoFisica(delta_tiempo / sub_pasos);   
             if (fase != Fase::Moviendo) break;
 
             bool todo_quieto = balon.Quieto();
             for (const Ficha& ficha : fichas) todo_quieto = todo_quieto && ficha.Quieto();
-            if (todo_quieto || tiempo_moviendo > tiempo_maximo_movimiento) TerminarMovimiento();   // la jugada acaba cuando todo se detiene
+            if (todo_quieto || tiempo_moviendo > tiempo_maximo_movimiento) TerminarMovimiento();   
             break;
         }
 
         case Fase::Gol:
             tiempo_restante -= delta_tiempo;
-            for (int paso = 0; paso < sub_pasos; ++paso) PasoFisica(delta_tiempo / sub_pasos);   // en el gol se sigue moviendo para que se vea entrar a la red
+            for (int paso = 0; paso < sub_pasos; ++paso) PasoFisica(delta_tiempo / sub_pasos);   
             if (tiempo_restante <= 0.0f) {
                 if (marcador.AlguienGano() || jugadas_terminadas >= jugadas_maximas) fase = Fase::Fin;
                 else ColocarSaque(1 - ultimo_goleador);
@@ -114,18 +113,16 @@ void Partida::Actualizar(float delta_tiempo) {
 }
 
 void Partida::PasoFisica(float delta_tiempo) {
-    // primero todos se mueven con su velocidad y luego se corrigen los choques
     for (Ficha& ficha : fichas) ficha.Actualizar(delta_tiempo);
     balon.Actualizar(delta_tiempo);
     for (Rebotador& rebotador : rebotadores) rebotador.Actualizar(delta_tiempo);
 
-    // dos vueltas porque despegar un par puede encimar otro
     for (int iteracion = 0; iteracion < 2; ++iteracion) {
         for (size_t primera = 0; primera < fichas.size(); ++primera) {
             for (size_t segunda = primera + 1; segunda < fichas.size(); ++segunda)
                 RegistrarEvento(TipoEvento::Golpe, fisica::ColisionEntidades(fichas[primera], fichas[segunda], 0.85f));
             const float golpe_al_balon = fisica::ColisionEntidades(fichas[primera], balon, 0.95f);
-            if (golpe_al_balon > 0.0f) toco_el_balon[fichas[primera].Equipo()] = true;   // se apunta quien le pego
+            if (golpe_al_balon > 0.0f) toco_el_balon[fichas[primera].Equipo()] = true;  
             RegistrarEvento(TipoEvento::Golpe, golpe_al_balon);
         }
         for (Rebotador& rebotador : rebotadores) {
@@ -150,11 +147,11 @@ void Partida::PasoFisica(float delta_tiempo) {
 }
 
 void Partida::TerminarMovimiento() {
-    for (Ficha& ficha : fichas) ficha.Detener();   // todo en cero para que la siguiente jugada arranque limpia
+    for (Ficha& ficha : fichas) ficha.Detener();   
     balon.Detener();
     ++jugadas_terminadas;
     if (jugadas_terminadas >= jugadas_maximas) { fase = Fase::Fin; return; }
-    equipo_que_empieza_jugada = 1 - equipo_que_empieza_jugada;   // se alterna quien planea primero
+    equipo_que_empieza_jugada = 1 - equipo_que_empieza_jugada;  
     turno = equipo_que_empieza_jugada;
     tiempo_restante = tiempo_turno;
     ++numero_turno;
@@ -176,7 +173,7 @@ void Partida::RebotarEn(Rebotador& rebotador, Entidad& entidad) {
 
 std::vector<const Entidad*> Partida::Entidades() const {
     std::vector<const Entidad*> entidades;
-    for (const Rebotador& rebotador : rebotadores) entidades.push_back(&rebotador);   // rebotadores primero para que se dibujen abajo
+    for (const Rebotador& rebotador : rebotadores) entidades.push_back(&rebotador);   
     for (const Ficha& ficha : fichas) entidades.push_back(&ficha);
     entidades.push_back(&balon);
     return entidades;
@@ -191,7 +188,7 @@ std::vector<Partida::Evento> Partida::TomarEventos() {
     std::vector<Evento> eventos;
     for (int tipo = 0; tipo < static_cast<int>(TipoEvento::Cantidad); ++tipo) {
         if (intensidad_eventos[tipo] > 0.0f) eventos.push_back({static_cast<TipoEvento>(tipo), intensidad_eventos[tipo]});
-        intensidad_eventos[tipo] = 0.0f;   // se resetea cada frame, si no el sonido se repite
+        intensidad_eventos[tipo] = 0.0f;   
     }
     return eventos;
 }

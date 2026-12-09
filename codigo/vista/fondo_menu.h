@@ -7,18 +7,17 @@
 #include "raylib.h"
 #include "vista/textura_cargada.h"
 
-// cada pantalla de menu tiene el suyo, se carga al entrar y se libera al salir
 class FondoMenu {
 public:
     static constexpr float cuadros_por_segundo = 24.0f;
 
-    FondoMenu();   // busca primero los cuadros del video y si no hay la foto
-    ~FondoMenu();   // el destructor suelta la textura del cuadro, la foto se suelta sola por el unique_ptr
-    FondoMenu(const FondoMenu&) = delete;   // sin copias, si no se descarga la misma textura dos veces
+    FondoMenu();  
+    ~FondoMenu();   
+    FondoMenu(const FondoMenu&) = delete;   
     FondoMenu& operator=(const FondoMenu&) = delete;
 
     void Actualizar(float delta_tiempo);
-    bool Dibujar() const;   // false si no habia fondo, para que el menu ponga otro
+    bool Dibujar() const;   
 
 private:
     void CargarCuadroDeVideo(int indice);

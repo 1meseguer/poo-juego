@@ -3,12 +3,12 @@
 
 #include "raylib.h"
 
-// sube la imagen a la gpu en el constructor y la suelta en el destructor, asi nunca queda una textura cargada de mas
+
 class TexturaCargada {
 public:
     explicit TexturaCargada(Image imagen);
     ~TexturaCargada();
-    TexturaCargada(const TexturaCargada&) = delete;   // sin copias, si no se descargaria la misma textura dos veces
+    TexturaCargada(const TexturaCargada&) = delete;  
     TexturaCargada& operator=(const TexturaCargada&) = delete;
 
     const Texture2D& Obtener() const { return textura; }
