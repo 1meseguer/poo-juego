@@ -22,7 +22,7 @@ EstadoFin::EstadoFin(Juego& juego, int ganador, int goles_rojo, int goles_azul,
     const Color color_principal = vista::ColorEquipo(ganador < 0 ? 0 : ganador);
     const Color colores[] = {color_principal, YELLOW, RAYWHITE, ORANGE, color_principal};
     for (PapelitoConfeti& papelito : confeti) {
-        papelito.posicion = {Aleatorio(0, pantalla::ancho), Aleatorio(-700, -10)};   /
+        papelito.posicion = {Aleatorio(0, pantalla::ancho), Aleatorio(-700, -10)};
         papelito.velocidad = {Aleatorio(-40, 40), Aleatorio(90, 220)};
         papelito.color = colores[GetRandomValue(0, 4)];
         papelito.angulo = Aleatorio(0, 360);
